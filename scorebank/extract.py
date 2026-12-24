@@ -111,7 +111,8 @@ def main(table: str, archive: str, out: str) -> None:
     seen: dict[bytes, dict] = {}
     entries = []
     with Pool() as pool, open(f"{out}/signatures.bin", "wb") as sig, open(f"{out}/scores.pack", "wb") as pack:
-        for name, result, why in pool.imap_unordered(work, files(), chunksize=64):
+        # in the archive's order: the same copy of a score is kept at every build, its id is what an app remembers
+        for name, result, why in pool.imap(work, files(), chunksize=64):
             if result is None:
                 skipped[why] += 1
                 continue

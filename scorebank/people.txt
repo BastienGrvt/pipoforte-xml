@@ -1,0 +1,118 @@
+# Composers of the bank, read by metadata.py.
+# One person per line: canonical name ; regex ; regex ...
+# Regexes are matched on lower-case text without accents. The first line that matches at the earliest
+# position wins, so namesakes (C. P. E. Bach, Leopold Mozart) come before the plain surname.
+Carl Philipp Emanuel Bach ; \bc\.? ?p\.? ?e\.? ?bach\b ; \bcarl philipp? em+anuel bach\b
+Wilhelm Friedemann Bach ; \bw\.? ?f\.? ?bach\b ; \bwilhelm friedemann bach\b
+Johann Christoph Friedrich Bach ; \bj\.? ?c\.? ?f\.? ?bach\b ; \bjohann christoph friedrich bach\b
+Johann Christian Bach ; \bj\.? ?c\.? bach\b ; \bjohann christian bach\b
+Johann Michael Haydn ; \b(johann )?michael haydn\b
+Leopold Mozart ; \bl(eopold|\.) mozart\b
+Franz Xaver Wolfgang Mozart ; \bfranz xaver( wolfgang)? mozart\b
+Clara Schumann ; \bclara (wieck[ -])?schumann\b
+Fanny Mendelssohn ; \bfanny (mendelssohn|hensel)
+Alessandro Scarlatti ; \balessandro scarlatti\b
+Louis Couperin ; \blouis couperin\b
+Johann Strauss II ; \bjohann strauss (jr|ii|fils|sohn)\b
+Johann Strauss I ; \bjohann strauss (sr|i\b|pere|vater)
+# Lesser names that a surname above would otherwise swallow.
+Édouard Wolff ; \bedouard wolff\b
+Olivia Dussek Bulkley ; \bolivia dussek bulkley\b
+Bernhard Flies ; \bbernhard flies\b
+Carl Brockhaus ; \bcarl brockhaus\b
+Christian Petzold ; \b(christian |kristian )?petzold\b
+Johann Sebastian Bach ; \b(johan+|joahnn) sebastian bach\b ; \bj\.? ?s\.? ?bach\b ; \bbach\b
+Ludwig van Beethoven ; \b(beethoven|betthoven)
+Frédéric Chopin ; \bchopin
+Wolfgang Amadeus Mozart ; \bmozart
+Franz Schubert ; \bschubert
+Robert Schumann ; \bschumann
+Felix Mendelssohn ; \bmendelssohn
+Johannes Brahms ; \bbrahms
+Franz Liszt ; \bliszt
+Joseph Haydn ; \bhaydn(?! miller)
+Georg Friedrich Haendel ; \bh(a|ae)ndel\b ; \bh\?ndel\b
+Claude Debussy ; \bdebussy
+Erik Satie ; \bsatie\b
+Scott Joplin ; \bjoplin\b
+Johann Pachelbel ; \bpachelbel
+Dietrich Buxtehude ; \bbuxtehude
+Carl Czerny ; \bczerny
+Jean-Baptiste Duvernoy ; \bduvernoy
+Henry Lemoine ; \bhenry lemoine\b ; \blemoine\b
+Jean-Philippe Rameau ; \brameau
+Henry Purcell ; \bpurcell
+Georg Philipp Telemann ; \btelemann
+Domenico Scarlatti ; \bscarlatti
+François Couperin ; \bcouperin
+Antonio Vivaldi ; \bvivaldi
+Alessandro Marcello ; \ba(lessandro|\.) marcello\b ; \bmarcello\b
+Piotr Ilitch Tchaïkovski ; \btcha[iy]kovsk ; \btschaikowsk
+Modeste Moussorgski ; \bmus+orgsk
+Nikolaï Rimski-Korsakov ; \brimsk
+Alexandre Scriabine ; \bscriabin ; \bskr[iy]abin
+Alexandre Borodine ; \bborodin
+Mili Balakirev ; \bbalakirev
+Anton Arenski ; \barensky
+Anatoli Liadov ; \bl[iy]adov
+Anton Rubinstein ; \brubinstein
+Mikhaïl Glinka ; \bglinka
+Richard Wagner ; \bwagner\b ; \bwanger\b
+Giuseppe Verdi ; \bverdi\b
+Gioachino Rossini ; \brossini
+Vincenzo Bellini ; \bbellini
+Gaetano Donizetti ; \bdonizetti
+Giacomo Puccini ; \bpuccini
+Gustav Mahler ; \bmahler
+Anton Bruckner ; \bbruckner
+Max Reger ; \breger\b
+Charles Gounod ; \bgounod
+Georges Bizet ; \bbizet
+Gabriel Fauré ; \bfaure\b
+Camille Saint-Saëns ; \bsaint-? ?saens
+César Franck ; \bcesar franck\b
+Jules Massenet ; \bmassenet
+Emmanuel Chabrier ; \bchabrier
+Charles-Valentin Alkan ; \balkan
+Jacques Offenbach ; \boffenbach
+Léo Delibes ; \bdelibes
+Edvard Grieg ; \bgrieg\b
+Antonín Dvořák ; \bdvo.{1,3}ak\b
+Bedřich Smetana ; \bsmetana
+Leoš Janáček ; \bjanacek
+Isaac Albéniz ; \balbeniz
+Enrique Granados ; \benrique granados\b ; ^granados$
+Francisco Tárrega ; \bt.rrega\b
+Muzio Clementi ; \bclementi\b
+Friedrich Burgmüller ; \bburgmuller
+Friedrich Kuhlau ; \bkuhlau
+Anton Diabelli ; \bdiabelli
+Stephen Heller ; \bstephen heller\b
+Moritz Moszkowski ; \bmoszkowski
+Cornelius Gurlitt ; \bgurlitt
+Charles-Louis Hanon ; \bhanon\b
+Louis Köhler ; \blouis kohler\b
+Johann Baptist Cramer ; \bcramer\b
+Henri Bertini ; \bbertini\b
+Johann Nepomuk Hummel ; \bhummel\b
+Jan Ladislav Dussek ; \bj\.? ?l\.? dussek\b ; \bdussek\b(?! bulkley)
+John Field ; \bjohn field\b
+Carl Maria von Weber ; \bvon weber\b ; \bcarl maria\b
+Louis-Claude Daquin ; \bdaquin
+Johann Jacob Froberger ; \bfroberger
+Girolamo Frescobaldi ; \bfrescobaldi
+Jan Pieterszoon Sweelinck ; \bsweelinck
+William Byrd ; \bwilliam byrd\b
+Arcangelo Corelli ; \bcorelli\b
+Tomaso Albinoni ; \balbinoni
+Giovanni Battista Pergolesi ; \bpergolesi
+Domenico Cimarosa ; \bcimarosa
+Luigi Boccherini ; \bboccherini
+Niccolò Paganini ; \bpaganini
+Christoph Willibald Gluck ; \bvon gluck\b ; \bwillibald gluck\b ; (?<![a-z]h )(?<!seltenes )(?<!o )\bgluck\b(?! unaussprechlich)
+Jean-Baptiste Lully ; \blully\b
+Claudio Monteverdi ; \bmonteverdi
+Ferruccio Busoni ; \bbusoni
+Edward MacDowell ; \bmac ?dowell
+Louis Moreau Gottschalk ; \bgottschalk
+Teresa Carreño ; \bteresa carreno\b

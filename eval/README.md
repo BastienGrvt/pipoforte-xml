@@ -9,6 +9,8 @@
 | 36 | Beethoven sonatas (1876) and Chopin (Kullak, 1880) scanned by the Library of Congress | 22 | 22 | 0 |
 | 42 | Songs and salon pieces of [sheet-music-photos](https://github.com/liebharc/sheet-music-photos): 15 real phone photos, 27 scans treated as above | 0 | 0 | 0 |
 
+Run again on release v1 (1,763 scores, after `metadata.py`): the same 111 pages, none wrongly.
+
 "Found" is a confidence of 0.5 or more. The lowest right answer above it is 0.63, the highest wrong one below it 0.33 (0.24 in the published bank): the threshold sits in an empty gap. The one miss is Chopin's prelude op. 28 no. 14 (0.37), whose only copy is in a file of all 24 preludes.
 
 Whether a page is in the bank was decided by its titles, and by eye for the doubtful pages. The search takes about 30 ms per page on a desktop core.

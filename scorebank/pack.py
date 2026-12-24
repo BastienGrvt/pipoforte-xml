@@ -20,10 +20,33 @@ import struct
 import sys
 from datetime import date
 
-from .publish_filter import allowed
-from .signature import FORMAT
+from lxml import etree
 
-FIELDS = ("title", "composer", "staves", "measures", "signature bytes", "pack offset", "pack bytes", "views")
+from . import metadata, signature
+from .publish_filter import allowed
+
+FIELDS = ("id", "title", "composer", "opus", "staves", "measures", "signature bytes", "pack offset", "pack bytes", "views")
+
+
+def heading(xml: bytes) -> dict:
+    """What the score says of itself: its title fields and the text printed at the head of the page."""
+    root = etree.fromstring(xml, etree.XMLParser(resolve_entities=False, no_network=True, huge_tree=True))
+
+    def text(path: str) -> str:
+        return " ".join((root.findtext(path) or "").split())
+
+    page = dict.fromkeys(" ".join((words.text or "").split()) for words in root.iterfind("credit/credit-words"))
+    return {
+        "work": text("work/work-title") or text("movement-title"),
+        "number": text("work/work-number"),
+        "creator": text("identification/creator[@type='composer']"),
+        "page": " / ".join(filter(None, page))[:180],
+    }
+
+
+def described_score(score: dict, mxl: bytes) -> dict:
+    entry = {k: v for k, v in (score | heading(signature.read_mxl(mxl))).items() if v not in (None, "", "Title", "Composer")}
+    return metadata.clean(entry)
 
 
 def described(path: str) -> dict:
@@ -36,34 +59,39 @@ def main(bank: str, out: str, version: str) -> None:
     os.makedirs(out, exist_ok=True)
     scores = [json.loads(line) for line in open(f"{bank}/scores.jsonl", encoding="utf-8")]
     scores = [s for s in scores if allowed(s)]
-    lines, signatures = [], []
+    lines, signatures, excluded = [], [], 0
     with (
         open(f"{bank}/signatures.bin", "rb") as sig,
         open(f"{bank}/scores.pack", "rb") as old,
         open(f"{out}/scores.pack", "wb") as pack,
     ):
         for s in scores:
+            old.seek(s["mxl"][0])
+            mxl = old.read(s["mxl"][1])
+            known = described_score(s, mxl)
+            if known["exclude"]:
+                excluded += 1
+                continue
             sig.seek(s["sig"][0])
             signatures.append(sig.read(s["sig"][1]))
-            old.seek(s["mxl"][0])
-            row = [s["title"], s["composer"], s["staves"], s["measures"], s["sig"][1], pack.tell(), s["mxl"][1], s["views"]]
-            pack.write(old.read(s["mxl"][1]))
+            row = [s["id"], known["title"], known["composer"], known["opus"], s["staves"], s["measures"], s["sig"][1], pack.tell(), len(mxl), s["views"]]
+            pack.write(mxl)
             lines.append(json.dumps(row, ensure_ascii=False, separators=(",", ":")))
     table = "\n".join(lines).encode()
     with open(f"{out}/signatures.gz", "wb") as raw, gzip.GzipFile("", "wb", 9, raw, mtime=0) as z:
-        z.write(b"PFSB" + struct.pack("<III", FORMAT, len(scores), len(table)) + table + b"".join(signatures))
+        z.write(b"PFSB" + struct.pack("<III", signature.FORMAT, len(lines), len(table)) + table + b"".join(signatures))
     manifest = {
-        "format": FORMAT,
+        "format": signature.FORMAT,
         "version": int(version),
         "date": date.today().isoformat(),
-        "scores": len(scores),
+        "scores": len(lines),
         "fields": FIELDS,
         "source": "PDMX, https://zenodo.org/records/15571083, CC BY 4.0",
         "files": [described(f"{out}/signatures.gz"), described(f"{out}/scores.pack")],
     }
     with open(f"{out}/bank.json", "w") as f:
         json.dump(manifest, f, indent=2)
-    print(json.dumps(manifest, indent=2))
+    print(json.dumps(manifest, indent=2), excluded, "scores excluded by their metadata")
 
 
 if __name__ == "__main__":

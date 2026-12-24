@@ -19,7 +19,7 @@ Each release holds:
 | File | Use |
 |---|---|
 | `bank.json` | format, version, number of scores, size and SHA-256 of the two others |
-| `signatures.gz` | titles and signatures; Pipoforte carries a copy and can fetch a newer one |
+| `signatures.gz` | identifiers, titles, composers, catalogue numbers and signatures; Pipoforte carries a copy and can fetch a newer one |
 | `scores.pack` | the compressed MusicXML files end to end; one is read with an HTTP range request |
 
 The layout of `signatures.gz` is described in `scorebank/pack.py`.
@@ -38,6 +38,12 @@ python -m pytest -q
 ```
 
 `eval/` turns PDF pages into test images and reads them with [homr](https://github.com/liebharc/homr)'s detection, the one Pipoforte carries.
+
+## Titles, composers, catalogue numbers
+
+PDMX's titles are typed by hand. `scorebank/metadata.py` gives each published score one composer name per person (`people.txt`), a catalogue number when it is certain, and a title without the rest; `overrides.jsonl` holds what rules cannot decide. It also leaves out homages, modern reworkings and protected arrangements.
+
+The identifier of a score is PDMX's. It stays the same from one release to the next.
 
 ## Where the scores come from
 
