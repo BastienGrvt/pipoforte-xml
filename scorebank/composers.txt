@@ -1,0 +1,105 @@
+# Composers whose music may be published: all died before 1931, so their works are public domain in
+# Europe (life + 70 years) and what they published is in the United States (95 years).
+# PDMX's own licence field is what each uploader declared: recent songs carry "public domain" too.
+# One regular expression per line, matched on lower-case text without accents.
+# "=" first: looked for in the composer field only (the word is too common for a title).
+\bbach\b
+\bbeethoven\b
+\bchopin\b
+\bmozart\b
+\bhaydn\b
+\bhandel\b|\bhaendel\b
+\bschubert\b
+\bschumann\b
+\bmendelssohn\b
+\bbrahms\b
+\bliszt\b
+\bwagner\b
+\bdebussy\b
+\bsatie\b
+\bfaure\b
+\bbizet\b
+\bgounod\b
+\bsaint-?\s?saens\b
+\bcesar franck\b
+=\bfranck\b
+\bmassenet\b
+\bchabrier\b
+\balkan\b
+\boffenbach\b
+\bdelibes\b
+\bgrieg\b
+\btcha[iy]kovsk[iy]\b|\btschaikowsk[iy]\b
+\bmus+orgsk[iy]\b
+\bborodin\b
+\bbalakirev\b
+\brimsk[iy]-?\s?korsakov\b
+\bscriabin\b|\bskr[iy]abin\b
+\barensky\b
+\blyadov\b|\bliadov\b
+\brubinstein\b
+\bglinka\b
+\bdvorak\b
+\bsmetana\b
+\bjanacek\b
+\balbeniz\b
+\bgranados\b
+\btarrega\b
+\bczerny\b
+\bclementi\b
+\bburgmuller\b
+\bkuhlau\b
+\bdiabelli\b
+\bstephen heller\b
+\bmoszkowski\b
+\bgurlitt\b
+\bhanon\b
+=\bkohler\b
+=\bcramer\b
+\bbertini\b
+\bduvernoy\b
+\blemoine\b
+\bhummel\b
+\bdussek\b|\bdusik\b
+\bjohn field\b
+=\bfield, john\b
+\bvon weber\b|\bcarl maria\b
+\bscarlatti\b
+\bcouperin\b
+\brameau\b
+\bdaquin\b
+\bpurcell\b
+\btelemann\b
+\bpachelbel\b
+\bbuxtehude\b
+\bfroberger\b
+\bfrescobaldi\b
+\bsweelinck\b
+=\bbyrd\b
+\bvivaldi\b
+\bmarcello\b
+\bcorelli\b
+\balbinoni\b
+\bpergolesi\b
+\bpetzold\b
+\bcimarosa\b
+\bboccherini\b
+\bpaganini\b
+\bgluck\b
+\blully\b
+\bmonteverdi\b
+\brossini\b
+\bbellini\b
+\bdonizetti\b
+\bverdi\b
+\bpuccini\b
+\bjohann strauss\b
+\bmahler\b
+\bbruckner\b
+\breger\b
+\bbusoni\b
+\bjoplin\b
+\bgottschalk\b
+\bmacdowell\b
+\bfur elise\b|\blettre a elise\b
+\bmoonlight sonata\b

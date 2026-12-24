@@ -18,6 +18,8 @@ import tarfile
 from collections import Counter
 from multiprocessing import Pool
 
+from lxml import etree
+
 from . import signature
 
 KEYBOARD = re.compile(r"^[0-7]$")  # MIDI programs: pianos, harpsichord, clavinet
@@ -27,7 +29,25 @@ MIN_NOTES = 50
 
 def clean(value: str) -> str | None:
     value = " ".join(value.split())
-    return None if value in ("", "NA") else value
+    return None if value in ("", "NA", "Title", "Composer") else value
+
+
+# UTF-8 read as Latin-1, with bytes lost on the way: PDMX's table cannot be repaired, the score can be read
+GARBLED = re.compile("[\u00c2\u00c3\u00d0\u00d1\u00d8\u00d9\u00e0-\u00ef][\u0080-\u00bf]")
+
+
+def titles(xml: bytes) -> dict:
+    root = etree.fromstring(xml, etree.XMLParser(resolve_entities=False, no_network=True, huge_tree=True))
+    return {
+        "title": clean(root.findtext("work/work-title") or root.findtext("movement-title") or ""),
+        "composer": clean(root.findtext("identification/creator[@type='composer']") or ""),
+    }
+
+
+def repair(entry: dict, mxl: bytes) -> dict:
+    if any(GARBLED.search(entry[key] or "") for key in ("title", "composer")):
+        entry |= titles(signature.read_mxl(mxl))
+    return entry
 
 
 def wanted(row: dict) -> bool:
@@ -97,7 +117,7 @@ def main(table: str, archive: str, out: str) -> None:
                 continue
             data, facts, mxl = result
             digest = hashlib.sha1(data).digest()
-            entry = {"id": name.removesuffix(".mxl"), **rows[name], **facts}
+            entry = repair({"id": name.removesuffix(".mxl"), **rows[name], **facts}, mxl)
             if digest in seen:
                 skipped["same signature"] += 1
                 # the copy people looked at most has the better title
