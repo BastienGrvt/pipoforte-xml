@@ -1,10 +1,10 @@
 """The built bank -> the files the app reads.
 
-python -m scorebank.pack work/bank work/release
+python -m scorebank.pack work/bank work/release 1        (1: the version, published as release v1)
 
 Only the scores publish_filter allows are published. Files:
 
-bank.json        what is published: format, counts, name, size and SHA-256 of the two others
+bank.json        what is published: format, version, counts, name, size and SHA-256 of the two others
 signatures.gz    downloaded once: "PFSB", format, number of scores, size of the table (little-endian
                  32 bits each), the table (one JSON array per line, FIELDS), then all the signatures
 scores.pack      the compressed MusicXML files end to end, one read by HTTP range after a match
@@ -32,7 +32,7 @@ def described(path: str) -> dict:
     return {"name": os.path.basename(path), "bytes": os.path.getsize(path), "sha256": digest}
 
 
-def main(bank: str, out: str) -> None:
+def main(bank: str, out: str, version: str) -> None:
     os.makedirs(out, exist_ok=True)
     scores = [json.loads(line) for line in open(f"{bank}/scores.jsonl", encoding="utf-8")]
     scores = [s for s in scores if allowed(s)]
@@ -54,6 +54,7 @@ def main(bank: str, out: str) -> None:
         z.write(b"PFSB" + struct.pack("<III", FORMAT, len(scores), len(table)) + table + b"".join(signatures))
     manifest = {
         "format": FORMAT,
+        "version": int(version),
         "date": date.today().isoformat(),
         "scores": len(scores),
         "fields": FIELDS,

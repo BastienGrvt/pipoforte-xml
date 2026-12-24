@@ -18,11 +18,13 @@ Each release holds:
 
 | File | Use |
 |---|---|
-| `bank.json` | format, number of scores, size and SHA-256 of the two others |
-| `signatures.gz` | titles and signatures, downloaded once |
+| `bank.json` | format, version, number of scores, size and SHA-256 of the two others |
+| `signatures.gz` | titles and signatures; Pipoforte carries a copy and can fetch a newer one |
 | `scores.pack` | the compressed MusicXML files end to end; one is read with an HTTP range request |
 
 The layout of `signatures.gz` is described in `scorebank/pack.py`.
+
+The offsets in `signatures.gz` are those of the `scores.pack` of the same release: a client reads the pack at `releases/download/v<version>/scores.pack`, never at `latest`. Releases therefore stay online. `releases/latest/download/bank.json` tells whether a newer bank exists; a client ignores a `format` it does not know.
 
 ## Building
 
@@ -31,7 +33,7 @@ nix develop
 U=https://zenodo.org/api/records/15571083/files
 mkdir -p raw && curl -L -o raw/PDMX.csv $U/PDMX.csv/content && curl -L -o raw/mxl.tar.gz $U/mxl.tar.gz/content
 python -m scorebank.extract raw/PDMX.csv raw/mxl.tar.gz work/bank    # about 6 minutes on 6 cores
-python -m scorebank.pack work/bank work/release
+python -m scorebank.pack work/bank work/release 1    # 1: the version, published as release v1
 python -m pytest -q
 ```
 
